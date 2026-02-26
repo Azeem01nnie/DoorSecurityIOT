@@ -1,30 +1,53 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { FONT_BOLD } from '../../components/Homepage/constants';
+import { ParallaxSettingsHeader } from '../../components/SettingsPage/ParallaxSettingsHeader';
+import { SettingsView } from '../../components/SettingsPage/SettingsView';
 
 export default function SettingsScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Settings</Text>
-      <Text style={styles.subtitle}>Profile & preferences</Text>
-    </View>
+    <>
+      <StatusBar style="light" />
+      <ParallaxSettingsHeader>
+        <View style={styles.headerRow}>
+          <TouchableOpacity
+            onPress={() => router.navigate('/(tabs)')}
+            style={styles.backButton}
+          >
+            <MaterialCommunityIcons name="chevron-left" size={28} color="#26658C" />
+          </TouchableOpacity>
+          <Text style={styles.settingsTitle}>Settings</Text>
+          <View style={styles.spacer} />
+        </View>
+        <SettingsView />
+      </ParallaxSettingsHeader>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
+  headerRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    marginBottom: 16,
   },
-  title: {
-    fontSize: 24,
-    fontFamily: 'Poppins_700Bold',
+  backButton: {
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsTitle: {
+    flex: 1,
+    fontSize: 20,
+    fontFamily: FONT_BOLD,
     color: '#26658C',
-    marginBottom: 8,
+    textAlign: 'center',
   },
-  subtitle: {
-    fontSize: 14,
-    fontFamily: 'Poppins_400Regular',
-    color: '#AAAAAA',
+  spacer: {
+    width: 40,
   },
 });

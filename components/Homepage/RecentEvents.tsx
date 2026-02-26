@@ -1,9 +1,9 @@
-import { Href, Link } from 'expo-router';
+import { Href, Link, router } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import type { DoorEvent } from './constants';
 import { FONT_BOLD, FONT_MEDIUM, FONT_SEMIBOLD, GRAY_500, LIGHT_BLUE, PRIMARY_BLUE } from './constants';
-import { EventCard } from './EventCard';
+import type { DoorEvent } from './constants';
+import { EventCard } from '../EventsPage/EventCard';
 
 interface RecentEventsProps {
   events: DoorEvent[];
@@ -29,7 +29,11 @@ export function RecentEvents({
       <Text style={styles.todayLabel}>{dateLabel}</Text>
       <View style={styles.eventList}>
         {events.map((event) => (
-          <EventCard key={event.id} event={event} />
+          <EventCard
+            key={event.id}
+            event={event}
+            onViewPress={() => router.push(`/event/${event.id}`)}
+          />
         ))}
       </View>
     </View>
@@ -47,7 +51,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   eventsTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontFamily: FONT_BOLD,
     color: PRIMARY_BLUE,
   },

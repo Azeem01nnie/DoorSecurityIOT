@@ -1,9 +1,17 @@
-import { Image } from 'expo-image';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { FONT_BOLD, FONT_REGULAR, GRAY, GREEN, RED, PRIMARY_BLUE } from './constants';
-import type { DoorEvent } from './constants';
+import type { DoorEvent } from '../Homepage/constants';
+import {
+  FONT_BOLD,
+  FONT_REGULAR,
+  GRAY,
+  GREEN,
+  PRIMARY_BLUE,
+  RED,
+} from '../Homepage/constants';
 
 const SmallDoorClosed = require('../../assets/images/SmallDoorClosed.svg');
 const SmallDoorOpen = require('../../assets/images/SmallDoorOpen.svg');
@@ -11,14 +19,32 @@ const SmallDoorOpen = require('../../assets/images/SmallDoorOpen.svg');
 interface EventCardProps {
   event: DoorEvent;
   onViewPress?: () => void;
+  gradientButton?: boolean;
 }
 
-export function EventCard({ event, onViewPress }: EventCardProps) {
+export function EventCard({ event, onViewPress, gradientButton }: EventCardProps) {
   const isOpened = event.type === 'opened';
   const DoorSrc = isOpened ? SmallDoorOpen : SmallDoorClosed;
 
   const DoorIcon = (
     <Image source={DoorSrc} style={styles.doorIcon} contentFit="contain" />
+  );
+
+  const ViewButton = gradientButton ? (
+    <TouchableOpacity onPress={onViewPress} activeOpacity={0.8} style={styles.viewButtonWrap}>
+      <LinearGradient
+        colors={['#26658C', '#011C40']}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.viewButton}
+      >
+        <MaterialCommunityIcons name="eye" size={20} color="white" />
+      </LinearGradient>
+    </TouchableOpacity>
+  ) : (
+    <TouchableOpacity style={[styles.viewButton, styles.viewButtonSolid]} onPress={onViewPress}>
+      <MaterialCommunityIcons name="eye" size={20} color="white" />
+    </TouchableOpacity>
   );
 
   return (
@@ -36,9 +62,7 @@ export function EventCard({ event, onViewPress }: EventCardProps) {
         <Text style={styles.eventTime}>{event.time}</Text>
         <Text style={styles.eventDate}>{event.date}</Text>
       </View>
-      <TouchableOpacity style={styles.viewButton} onPress={onViewPress}>
-        <MaterialCommunityIcons name="eye" size={20} color="white" />
-      </TouchableOpacity>
+      {ViewButton}
     </View>
   );
 }
@@ -53,6 +77,11 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderWidth: 1,
     borderColor: '#E5E7EB',
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
   },
   doorIcon: {
     width: 44,
@@ -72,22 +101,28 @@ const styles = StyleSheet.create({
     color: GREEN,
   },
   eventTime: {
-    fontSize: 13,
+    fontSize: 11,
     fontFamily: FONT_REGULAR,
     color: GRAY,
     marginTop: 2,
   },
   eventDate: {
-    fontSize: 13,
+    fontSize: 12,
     fontFamily: FONT_REGULAR,
     color: GRAY,
+  },
+  viewButtonWrap: {
+    borderRadius: 20,
+    overflow: 'hidden',
   },
   viewButton: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: PRIMARY_BLUE,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  viewButtonSolid: {
+    backgroundColor: PRIMARY_BLUE,
   },
 });

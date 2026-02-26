@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   doorStatus: {
-    fontSize: 28,
+    fontSize: 32,
     fontFamily: FONT_BOLD,
   },
   doorTime: {

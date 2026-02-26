@@ -31,7 +31,7 @@ export const EVENT_DATA: DoorEvent[] = [
     id: '1',
     type: 'opened',
     title: 'Door Opened',
-    time: 'Opened at 12:00 PM,',
+    time: '12:00 PM',
     date: 'Today, February 14, 2026',
   },
   {
@@ -49,6 +49,39 @@ export const EVENT_DATA: DoorEvent[] = [
     date: 'February 14, 2026',
   },
 ];
+
+export type EventFilter = 'all' | 'today' | 'yesterday' | 'week';
+
+export interface EventSection {
+  label: string;
+  events: DoorEvent[];
+}
+
+export const ALL_EVENTS_BY_DATE: EventSection[] = [
+  {
+    label: 'TODAY',
+    events: [
+      { id: '1', type: 'closed', title: 'Door Closed', time: 'Just Now', date: 'February 14, 2026' },
+      { id: '2', type: 'opened', title: 'Door Opened', time: '12:00 PM', date: 'Today, February 14, 2026' },
+      { id: '3', type: 'closed', title: 'Door Closed', time: 'Just Now', date: 'February 14, 2026' },
+    ],
+  },
+  {
+    label: 'YESTERDAY',
+    events: [
+      { id: '4', type: 'opened', title: 'Door Opened', time: '12:00 PM', date: 'Today, February 14, 2026' },
+      { id: '5', type: 'opened', title: 'Door Opened', time: '12:00 PM', date: 'Today, February 14, 2026' },
+    ],
+  },
+];
+
+export function getEventById(id: string): DoorEvent | undefined {
+  for (const section of ALL_EVENTS_BY_DATE) {
+    const found = section.events.find((e) => e.id === id);
+    if (found) return found;
+  }
+  return EVENT_DATA.find((e) => e.id === id);
+}
 
 export function formatDate(date: Date) {
   const months = [
