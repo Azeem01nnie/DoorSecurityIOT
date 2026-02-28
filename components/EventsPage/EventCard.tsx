@@ -3,15 +3,15 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import type { DoorEvent } from '../../data/mock/events';
 import {
-  FONT_BOLD,
-  FONT_REGULAR,
-  GRAY,
-  GREEN,
-  PRIMARY_BLUE,
-  RED,
+    FONT_BOLD,
+    FONT_REGULAR,
+    GRAY,
+    GREEN,
+    PRIMARY_BLUE,
+    RED,
 } from '../../constants/tokens';
+import type { DoorEvent } from '../../data/mock/events';
 
 const SmallDoorClosed = require('../../assets/images/SmallDoorClosed.svg');
 const SmallDoorOpen = require('../../assets/images/SmallDoorOpen.svg');

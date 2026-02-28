@@ -1,14 +1,14 @@
-import { Image } from 'expo-image';
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import {
-  FONT_BOLD,
-  FONT_REGULAR,
-  GRAY,
-  GREEN,
-  RED,
+    FONT_BOLD,
+    FONT_REGULAR,
+    GRAY,
+    GREEN,
+    RED,
 } from '../../constants/tokens';
 import type { DoorEvent } from '../../data/mock/events';
 
