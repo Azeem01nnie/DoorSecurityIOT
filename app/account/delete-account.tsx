@@ -4,9 +4,7 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useMemo, useState } from 'react';
 import {
-  Alert,
   KeyboardAvoidingView,
-  Modal,
   Platform,
   StyleSheet,
   Text,
@@ -15,8 +13,9 @@ import {
   View,
 } from 'react-native';
 
-import { FONT_BOLD, FONT_MEDIUM, RED } from '../../constants/tokens';
 import { ParallaxPageLayout } from '../../components/ParallaxPageLayout';
+import { ActionFeedbackModal } from '../../components/shared/ActionFeedbackModal';
+import { FONT_BOLD, FONT_MEDIUM, RED } from '../../constants/tokens';
 
 const PLACEHOLDER_GRAY = '#AAAAAA';
 const TEXT_ACTIVE = '#212121';
@@ -26,15 +25,12 @@ const RedAttentionIcon = require('../../assets/images/REDattention_icon.svg');
 export default function DeleteAccountScreen() {
   const [password, setPassword] = useState('');
   const [confirmModalVisible, setConfirmModalVisible] = useState(false);
+  const [deleteResultVisible, setDeleteResultVisible] = useState(false);
 
   const canConfirm = useMemo(() => password.trim().length > 0, [password]);
 
   const handleDeleteAccount = () => {
-    Alert.alert(
-      'Delete Account',
-      'Your account deletion request has been submitted.',
-      [{ text: 'OK', onPress: () => router.back() }]
-    );
+    setDeleteResultVisible(true);
   };
 
   const openDeleteConfirmation = () => {
@@ -104,48 +100,37 @@ export default function DeleteAccountScreen() {
         </KeyboardAvoidingView>
       </ParallaxPageLayout>
 
-      <Modal
+      <ActionFeedbackModal
         visible={confirmModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setConfirmModalVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <TouchableOpacity
-              style={styles.modalClose}
-              onPress={() => setConfirmModalVisible(false)}
-              hitSlop={8}
-            >
-              <MaterialCommunityIcons name="close" size={22} color="#B0B0B0" />
-            </TouchableOpacity>
+        kind="error"
+        title="Are you sure?"
+        message="This action will permanently delete your account and cannot be undone."
+        customIconSource={RedAttentionIcon}
+        titleColor="#DD0F00"
+        showCancelButton
+        cancelLabel="No"
+        confirmLabel="Yes"
+        confirmButtonColor={RED}
+        confirmButtonBorderRadius={16}
+        onClose={() => setConfirmModalVisible(false)}
+        onCancel={() => setConfirmModalVisible(false)}
+        onConfirm={() => {
+          setConfirmModalVisible(false);
+          handleDeleteAccount();
+        }}
+      />
 
-            <Image source={RedAttentionIcon} style={styles.modalIcon} contentFit="contain" />
-            <Text style={styles.modalTitle}>Are you sure?</Text>
-            <Text style={styles.modalText}>
-              This action will permanently delete your account and cannot be undone.
-            </Text>
-
-            <View style={styles.modalActions}>
-              <TouchableOpacity
-                style={styles.noButton}
-                onPress={() => setConfirmModalVisible(false)}
-              >
-                <Text style={styles.noButtonText}>No</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.yesButton}
-                onPress={() => {
-                  setConfirmModalVisible(false);
-                  handleDeleteAccount();
-                }}
-              >
-                <Text style={styles.yesButtonText}>Yes</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
+      <ActionFeedbackModal
+        visible={deleteResultVisible}
+        kind="success"
+        title="Request submitted"
+        message="Your account deletion request has been submitted."
+        onClose={() => setDeleteResultVisible(false)}
+        onConfirm={() => {
+          setDeleteResultVisible(false);
+          router.back();
+        }}
+      />
     </>
   );
 }
@@ -238,81 +223,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: 'white',
     fontFamily: FONT_BOLD,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.45)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  modalCard: {
-    width: '100%',
-    maxWidth: 360,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    paddingHorizontal: 20,
-    paddingTop: 18,
-    paddingBottom: 16,
-    alignItems: 'center',
-  },
-  modalClose: {
-    position: 'absolute',
-    top: 20,
-    right: 20,
-    zIndex: 2,
-  },
-  modalIcon: {
-    width: 120,
-    height: 120,
-    marginTop: 6,
-    marginBottom: 12,
-  },
-  modalTitle: {
-    fontSize: 23,
-    fontFamily: FONT_BOLD,
-    color: '#DD0F00',
-    marginBottom: 6,
-  },
-  modalText: {
-    marginTop: 2,
-    fontSize: 13,
-    color: '#4B5563',
-    fontFamily: FONT_MEDIUM,
-    lineHeight: 18,
-    textAlign: 'center',
-  },
-  modalActions: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 14,
-    marginTop: 14,
-  },
-  noButton: {
-    width: '48%',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    paddingVertical: 12,
-    alignItems: 'center',
-    backgroundColor: 'white',
-  },
-  noButtonText: {
-    color: '#6B7280',
-    fontFamily: FONT_BOLD,
-    fontSize: 13,
-  },
-  yesButton: {
-    width: '48%',
-    borderRadius: 16,
-    backgroundColor: RED,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  yesButtonText: {
-    color: 'white',
-    fontFamily: FONT_BOLD,
-    fontSize: 13,
   },
 });

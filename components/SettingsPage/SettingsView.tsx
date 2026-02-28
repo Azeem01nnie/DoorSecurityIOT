@@ -4,8 +4,9 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { ActionFeedbackModal } from '../shared/ActionFeedbackModal';
 import { FONT_BOLD, FONT_MEDIUM, PRIMARY_BLUE, RED } from '../../constants/tokens';
 
 const AccountIcon = require('../../assets/images/Account_icon.svg');
@@ -161,46 +162,25 @@ export function SettingsView() {
         />
       </View>
 
-      <Modal
+      <ActionFeedbackModal
         visible={logoutModalVisible}
-        transparent
-        animationType="fade"
-        onRequestClose={() => setLogoutModalVisible(false)}
-      >
-        <View style={styles.modalOverlay}>
-          <View style={styles.modalCard}>
-            <TouchableOpacity
-              style={styles.modalClose}
-              onPress={() => setLogoutModalVisible(false)}
-              hitSlop={8}
-            >
-              <MaterialCommunityIcons name="close" size={22} color="#B0B0B0" />
-            </TouchableOpacity>
-
-            <Image source={QuestionIcon} style={styles.modalIcon} contentFit="contain" />
-            <Text style={styles.modalTitle}>Are you sure?</Text>
-            <Text style={styles.modalText}>Do you really want to log out from your account?</Text>
-
-            <View style={styles.modalActions}>
-              <TouchableOpacity
-                style={styles.noButton}
-                onPress={() => setLogoutModalVisible(false)}
-              >
-                <Text style={styles.noButtonText}>No</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.yesButton}
-                onPress={() => {
-                  setLogoutModalVisible(false);
-                  router.replace('/auth/landing');
-                }}
-              >
-                <Text style={styles.yesButtonText}>Yes</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </View>
-      </Modal>
+        kind="success"
+        title="Are you sure?"
+        message="Do you really want to log out from your account?"
+        customIconSource={QuestionIcon}
+        titleColor="#023859"
+        showCancelButton
+        cancelLabel="No"
+        confirmLabel="Yes"
+        confirmButtonColor={PRIMARY_BLUE}
+        confirmButtonBorderRadius={16}
+        onClose={() => setLogoutModalVisible(false)}
+        onCancel={() => setLogoutModalVisible(false)}
+        onConfirm={() => {
+          setLogoutModalVisible(false);
+          router.replace('/auth/landing');
+        }}
+      />
     </View>
   );
 }
@@ -290,81 +270,5 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.45)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-  },
-  modalCard: {
-    width: '100%',
-    maxWidth: 360,
-    backgroundColor: 'white',
-    borderRadius: 20,
-    paddingHorizontal: 20,
-    paddingTop: 18,
-    paddingBottom: 16,
-    alignItems: 'center',
-  },
-  modalClose: {
-    position: 'absolute',
-    top: 20,
-    right: 20,
-    zIndex: 2,
-  },
-  modalIcon: {
-    width: 120,
-    height: 120,
-    marginTop: 6,
-    marginBottom: 12,
-  },
-  modalTitle: {
-    fontSize: 23,
-    fontFamily: FONT_BOLD,
-    color: '#023859',
-    marginBottom: 6,
-  },
-  modalText: {
-    marginTop: 2,
-    fontSize: 13,
-    color: '#4B5563',
-    fontFamily: FONT_MEDIUM,
-    lineHeight: 18,
-    textAlign: 'center',
-  },
-  modalActions: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 14,
-    marginTop: 14,
-  },
-  noButton: {
-    width: '48%',
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#D1D5DB',
-    paddingVertical: 12,
-    alignItems: 'center',
-    backgroundColor: 'white',
-  },
-  noButtonText: {
-    color: '#6B7280',
-    fontFamily: FONT_BOLD,
-    fontSize: 13,
-  },
-  yesButton: {
-    width: '48%',
-    borderRadius: 16,
-    backgroundColor: PRIMARY_BLUE,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  yesButtonText: {
-    color: 'white',
-    fontFamily: FONT_BOLD,
-    fontSize: 13,
   },
 });

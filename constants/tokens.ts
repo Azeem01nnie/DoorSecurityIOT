@@ -16,7 +16,7 @@ export const LIGHT_BLUE = '#26658C';
 export const GRAY_500 = '#AAAAAA';
 export const GRAY_600 = '#AAAAAA';
 
-// Semantic colors
+
 export const COLOR_WHITE = '#FFFFFF';
 export const COLOR_BLACK = '#000000';
 export const COLOR_SURFACE = COLOR_WHITE;

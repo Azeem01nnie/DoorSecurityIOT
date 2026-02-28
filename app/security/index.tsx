@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
   item: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    padding: 10,
     gap: 12,
   },
   leftIconWrap: {

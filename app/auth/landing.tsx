@@ -10,7 +10,7 @@ import {
 } from '@/constants/tokens';
 
 const LogoDark = require('../../assets/images/Logo_dark.svg');
-const SPLASH_MS = 1200;
+const SPLASH_MS = 1400;
 
 export default function AuthLandingScreen() {
   useEffect(() => {
