@@ -9,8 +9,8 @@ import {
   GRAY,
   GREEN,
   RED,
-} from '../Homepage/constants';
-import type { DoorEvent } from '../Homepage/constants';
+} from '../../constants/tokens';
+import type { DoorEvent } from '../../data/mock/events';
 
 const SmallDoorClosed = require('../../assets/images/SmallDoorClosed.svg');
 const SmallDoorOpen = require('../../assets/images/SmallDoorOpen.svg');
@@ -102,10 +102,9 @@ const styles = StyleSheet.create({
   detailsCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    padding: 10,
     borderRadius: 16,
-    gap: 16,
-    backgroundColor: 'white',
+    gap: 16,    backgroundColor: 'white',
     borderWidth: 1,
     borderColor: '#E5E7EB',
   },
@@ -130,12 +129,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: FONT_REGULAR,
     color: GRAY,
-    marginTop: 4,
   },
   eventDate: {
     fontSize: 14,
     fontFamily: FONT_REGULAR,
     color: GRAY,
-    marginTop: 2,
   },
 });

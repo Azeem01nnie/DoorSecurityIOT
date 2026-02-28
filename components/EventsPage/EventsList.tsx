@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { FONT_SEMIBOLD, GRAY_500 } from '../Homepage/constants';
-import type { DoorEvent, EventSection } from '../Homepage/constants';
+import type { DoorEvent, EventSection } from '../../data/mock/events';
+import { FONT_SEMIBOLD, GRAY_500 } from '../../constants/tokens';
 import { EventCard } from './EventCard';
 
 interface EventsListProps {

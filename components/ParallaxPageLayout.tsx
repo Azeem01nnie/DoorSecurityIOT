@@ -8,14 +8,27 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const HEADER_HEIGHT = 100;
 const PARALLAX_FACTOR = 0.5;
 
-interface ParallaxSettingsHeaderProps {
+export interface ParallaxPageLayoutProps {
   children: React.ReactNode;
+  headerContent?: React.ReactNode;
+  headerHeight?: number;
+  gradientPaddingBottom?: number;
+  contentPaddingTop?: number;
+  contentPaddingHorizontal?: number;
+  contentMinHeight?: number;
 }
 
-export function ParallaxSettingsHeader({ children }: ParallaxSettingsHeaderProps) {
+export function ParallaxPageLayout({
+  children,
+  headerContent,
+  headerHeight = 100,
+  gradientPaddingBottom = 20,
+  contentPaddingTop = 24,
+  contentPaddingHorizontal = 20,
+  contentMinHeight = 400,
+}: ParallaxPageLayoutProps) {
   const scrollRef = useAnimatedRef<Animated.ScrollView>();
   const scrollOffset = useScrollOffset(scrollRef);
   const insets = useSafeAreaInsets();
@@ -26,8 +39,20 @@ export function ParallaxSettingsHeader({ children }: ParallaxSettingsHeaderProps
       {
         translateY: interpolate(
           scrollOffset.value,
-          [0, HEADER_HEIGHT],
-          [0, HEADER_HEIGHT * PARALLAX_FACTOR]
+          [0, headerHeight],
+          [0, headerHeight * PARALLAX_FACTOR]
+        ),
+      },
+    ],
+  }));
+
+  const headerContentStyle = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateY: interpolate(
+          scrollOffset.value,
+          [0, 60],
+          [0, -120]
         ),
       },
     ],
@@ -54,8 +79,18 @@ export function ParallaxSettingsHeader({ children }: ParallaxSettingsHeaderProps
         >
           <LinearGradient
             colors={['#023859', '#121E32']}
-            style={styles.gradient}
-          />
+            style={[
+              styles.gradient,
+              {
+                paddingBottom: gradientPaddingBottom,
+                minHeight: headerHeight,
+              },
+            ]}
+          >
+            {headerContent ? (
+              <Animated.View style={headerContentStyle}>{headerContent}</Animated.View>
+            ) : null}
+          </LinearGradient>
         </Animated.View>
         <View
           style={[
@@ -63,8 +98,10 @@ export function ParallaxSettingsHeader({ children }: ParallaxSettingsHeaderProps
             {
               marginLeft: -insets.left,
               marginRight: -insets.right,
-              paddingLeft: 20 + insets.left,
-              paddingRight: 20 + insets.right,
+              paddingLeft: contentPaddingHorizontal + insets.left,
+              paddingRight: contentPaddingHorizontal + insets.right,
+              paddingTop: contentPaddingTop,
+              minHeight: contentMinHeight,
             },
           ]}
         >
@@ -96,17 +133,14 @@ const styles = StyleSheet.create({
   },
   gradient: {
     alignSelf: 'stretch',
-    paddingBottom: 20,
-    minHeight: HEADER_HEIGHT,
     overflow: 'hidden',
   },
   content: {
+    alignSelf: 'stretch',
     backgroundColor: 'white',
     borderTopLeftRadius: 35,
     borderTopRightRadius: 35,
     marginTop: -35,
-    paddingTop: 24,
-    minHeight: 400,
     overflow: 'hidden',
   },
 });

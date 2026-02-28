@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { FONT_BOLD, FONT_REGULAR, GRAY_500, GREEN } from './constants';
+import { FONT_BOLD, FONT_REGULAR, GRAY_500, GREEN, RED } from '../../constants/tokens';
 
 const DoorClosedSvg = require('../../assets/images/DoorClosed.svg');
 const DoorOpenedSvg = require('../../assets/images/DoorOpened.svg');
@@ -31,7 +31,7 @@ export function DoorStatus({
       <Text
         style={[
           styles.doorStatus,
-          { color: isClosed ? GREEN : '#DD0F00' },
+          { color: isClosed ? GREEN : RED },
         ]}
       >
         {isClosed ? 'Closed' : 'Open'}
@@ -49,11 +49,10 @@ const styles = StyleSheet.create({
   },
   doorImage: {
     width: 200,
-    height: 240,
-    marginBottom: 0,
+    height: 200,
   },
   doorStatus: {
-    fontSize: 32,
+    fontSize: 28,
     fontFamily: FONT_BOLD,
   },
   doorTime: {

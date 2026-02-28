@@ -1,12 +1,9 @@
 import { Image } from 'expo-image';
-import { Platform } from 'react-native';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FONT_BOLD, FONT_REGULAR, GREEN } from '../../constants/tokens';
+import { formatDate } from '../../utils/date';
 
-import { FONT_BOLD, FONT_REGULAR, GREEN, formatDate } from './constants';
-
-// Minimum top padding for web preview (simulates mobile notch/status bar)
-// On mobile, useSafeAreaInsets() returns the actual safe area
 const MIN_TOP_INSET = 44;
 
 interface HomeHeaderProps {
@@ -21,7 +18,7 @@ export function HomeHeader({
   profileImageUri = 'https://i.pravatar.cc/100?u=user',
 }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
-  // On web, insets.top is 0 — use minimum so web preview shows mobile-like spacing
+
   const paddingTop = Platform.OS === 'web' ? MIN_TOP_INSET : insets.top;
 
   return (
@@ -51,7 +48,7 @@ const styles = StyleSheet.create({
   header: {
     backgroundColor: 'transparent',
     paddingHorizontal: 20,
-    paddingBottom: 8,
+    paddingBottom: 10,
   },
   headerContent: {
     flexDirection: 'row',
@@ -62,15 +59,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   greeting: {
-    fontSize: 24,
+    fontSize: 22,
     fontFamily: FONT_BOLD,
     color: 'white',
   },
   date: {
-    fontSize: 14,
+    fontSize: 12,
     fontFamily: FONT_REGULAR,
     color: 'rgba(255,255,255,0.85)',
-    marginTop: 4,
   },
   profileContainer: {
     marginLeft: 16,

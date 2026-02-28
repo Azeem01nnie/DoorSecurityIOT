@@ -3,15 +3,15 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { FONT_BOLD } from '../../components/Homepage/constants';
-import { ParallaxSettingsHeader } from '../../components/SettingsPage/ParallaxSettingsHeader';
+import { FONT_BOLD } from '../../constants/tokens';
+import { ParallaxPageLayout } from '../../components/ParallaxPageLayout';
 import { SettingsView } from '../../components/SettingsPage/SettingsView';
 
 export default function SettingsScreen() {
   return (
     <>
       <StatusBar style="light" />
-      <ParallaxSettingsHeader>
+      <ParallaxPageLayout>
         <View style={styles.headerRow}>
           <TouchableOpacity
             onPress={() => router.navigate('/(tabs)')}
@@ -23,7 +23,7 @@ export default function SettingsScreen() {
           <View style={styles.spacer} />
         </View>
         <SettingsView />
-      </ParallaxSettingsHeader>
+      </ParallaxPageLayout>
     </>
   );
 }

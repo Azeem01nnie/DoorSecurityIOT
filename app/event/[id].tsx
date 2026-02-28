@@ -2,9 +2,9 @@ import { useLocalSearchParams, router } from 'expo-router';
 import { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 
-import { getEventById } from '../../components/Homepage/constants';
+import { getEventById } from '../../data/mock/events';
 import { EventDetailView } from '../../components/EventsPage/EventDetailView';
-import { ParallaxEventsHeader } from '../../components/EventsPage/ParallaxEventsHeader';
+import { ParallaxPageLayout } from '../../components/ParallaxPageLayout';
 
 export default function EventDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -23,9 +23,9 @@ export default function EventDetailScreen() {
   return (
     <>
       <StatusBar style="light" />
-      <ParallaxEventsHeader>
+      <ParallaxPageLayout>
         <EventDetailView event={event} />
-      </ParallaxEventsHeader>
+      </ParallaxPageLayout>
     </>
   );
 }

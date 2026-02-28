@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import type { DoorEvent } from '../Homepage/constants';
+import type { DoorEvent } from '../../data/mock/events';
 import {
   FONT_BOLD,
   FONT_REGULAR,
@@ -11,7 +11,7 @@ import {
   GREEN,
   PRIMARY_BLUE,
   RED,
-} from '../Homepage/constants';
+} from '../../constants/tokens';
 
 const SmallDoorClosed = require('../../assets/images/SmallDoorClosed.svg');
 const SmallDoorOpen = require('../../assets/images/SmallDoorOpen.svg');
@@ -71,21 +71,16 @@ const styles = StyleSheet.create({
   eventCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    padding: 10,
     borderRadius: 16,
     gap: 12,
     backgroundColor: 'white',
     borderWidth: 1,
     borderColor: '#E5E7EB',
-    shadowColor: '#000000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
   },
   doorIcon: {
-    width: 44,
-    height: 44,
+    width: 50,
+    height: 50,
   },
   eventContent: {
     flex: 1,
@@ -104,10 +99,9 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: FONT_REGULAR,
     color: GRAY,
-    marginTop: 2,
   },
   eventDate: {
-    fontSize: 12,
+    fontSize: 11,
     fontFamily: FONT_REGULAR,
     color: GRAY,
   },

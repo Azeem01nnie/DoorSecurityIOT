@@ -1,9 +1,11 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { FONT_MEDIUM } from '../Homepage/constants';
-import type { EventFilter } from '../Homepage/constants';
+import { FONT_MEDIUM } from '../../constants/tokens';
+import type { EventFilter } from '../../data/mock/events';
+import { DatePickerModal } from '../shared/DatePickerModal';
 
 const FILTERS: { key: EventFilter; label: string }[] = [
   { key: 'all', label: 'All' },
@@ -15,12 +17,25 @@ const FILTERS: { key: EventFilter; label: string }[] = [
 interface EventFiltersProps {
   activeFilter: EventFilter;
   onFilterChange: (filter: EventFilter) => void;
+  onDateSelect?: (startDate: Date, endDate?: Date) => void;
 }
 
 export function EventFilters({
   activeFilter,
   onFilterChange,
+  onDateSelect,
 }: EventFiltersProps) {
+  const [datePickerVisible, setDatePickerVisible] = useState(false);
+
+  const handleCalendarPress = () => {
+    setDatePickerVisible(true);
+  };
+
+  const handleDateApply = (startDate: Date, endDate?: Date) => {
+    onDateSelect?.(startDate, endDate);
+    setDatePickerVisible(false);
+  };
+
   return (
     <View style={styles.container}>
       <ScrollView
@@ -54,10 +69,19 @@ export function EventFilters({
             </TouchableOpacity>
           );
         })}
-        <TouchableOpacity style={styles.calendarButton} activeOpacity={0.8}>
+        <TouchableOpacity
+          style={styles.calendarButton}
+          activeOpacity={0.8}
+          onPress={handleCalendarPress}
+        >
           <MaterialCommunityIcons name="calendar" size={20} color="#374151" />
         </TouchableOpacity>
       </ScrollView>
+      <DatePickerModal
+        visible={datePickerVisible}
+        onClose={() => setDatePickerVisible(false)}
+        onApply={handleDateApply}
+      />
     </View>
   );
 }
