@@ -37,8 +37,8 @@ export default function TabLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Notifications',
-          tabBarIcon: ({ focused }) => <TabIcon name="bell" focused={focused} size={22} />,
+          title: 'events',
+          tabBarIcon: ({ focused }) => <TabIcon name="events" focused={focused} size={22} />,
         }}
       />
       <Tabs.Screen

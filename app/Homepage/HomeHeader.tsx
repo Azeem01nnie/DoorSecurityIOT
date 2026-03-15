@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FONT_BOLD, FONT_REGULAR, GREEN } from '../../constants/tokens';
 import { formatDate } from '../../utils/date';
@@ -30,10 +31,13 @@ export function HomeHeader({
             <Text style={styles.date}>{formatDate(date)}</Text>
           </View>
           <View style={styles.profileContainer}>
-            <View style={styles.avatarWrapper}>
+            <TouchableOpacity 
+              style={styles.avatarWrapper}
+              onPress={() => router.navigate('/(tabs)/settings')}
+            >
               <Image source={profileImageUri} style={styles.avatar} />
               <View style={styles.onlineDot} />
-            </View>
+            </TouchableOpacity>
           </View>
         </View>
       </View>

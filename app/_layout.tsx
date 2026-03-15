@@ -1,18 +1,19 @@
 import {
-    Poppins_400Regular,
-    Poppins_500Medium,
-    Poppins_600SemiBold,
-    Poppins_700Bold,
-    useFonts,
+  Poppins_400Regular,
+  Poppins_500Medium,
+  Poppins_600SemiBold,
+  Poppins_700Bold,
+  useFonts,
 } from '@expo-google-fonts/poppins';
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { initializeFirebaseApp } from '@/services';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -28,8 +29,23 @@ export default function RootLayout() {
     Poppins_600SemiBold,
     Poppins_700Bold,
   });
+  const [firebaseInitialized, setFirebaseInitialized] = useState(false);
 
   useEffect(() => {
+    // Initialize Firebase
+    const initializeApp = async () => {
+      try {
+        await initializeFirebaseApp();
+        setFirebaseInitialized(true);
+        console.log('Firebase initialized in app layout');
+      } catch (error) {
+        console.error('Failed to initialize Firebase in app layout:', error);
+        setFirebaseInitialized(true); // Continue even if Firebase fails
+      }
+    };
+
+    initializeApp();
+
     if (fontsLoaded || fontError) {
       void SplashScreen.hideAsync();
     }
@@ -37,6 +53,10 @@ export default function RootLayout() {
 
   if (!fontsLoaded && !fontError) {
     return null;
+  }
+
+  if (!firebaseInitialized) {
+    return null; // Show loading while Firebase initializes
   }
 
   return (

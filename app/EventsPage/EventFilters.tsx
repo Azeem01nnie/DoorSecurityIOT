@@ -3,9 +3,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { DatePickerModal } from '../../components/shared/DatePickerModal';
 import { FONT_MEDIUM } from '../../constants/tokens';
-import type { EventFilter } from '../../data/mock/events';
-import { DatePickerModal } from '../shared/DatePickerModal';
+
+// Type moved directly to this file
+type EventFilter = 'all' | 'today' | 'yesterday' | 'week';
 
 const FILTERS: { key: EventFilter; label: string }[] = [
   { key: 'all', label: 'All' },

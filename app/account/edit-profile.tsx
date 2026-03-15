@@ -3,18 +3,18 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import {
-  KeyboardAvoidingView,
-  Platform,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    KeyboardAvoidingView,
+    Platform,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from 'react-native';
 
-import { FONT_MEDIUM, PRIMARY_BLUE } from '../../constants/tokens';
-import { EditProfileHeader } from '../../components/SettingsPage/EditProfileHeader';
 import { ParallaxPageLayout } from '../../components/ParallaxPageLayout';
+import { FONT_MEDIUM, PRIMARY_BLUE } from '../../constants/tokens';
+import { EditProfileHeader } from '../Settings/EditProfileHeader';
 
 const PLACEHOLDER_GRAY = '#AAAAAA';
 const TEXT_ACTIVE = '#212121';

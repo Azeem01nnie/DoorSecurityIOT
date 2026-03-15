@@ -11,7 +11,18 @@ import {
     PRIMARY_BLUE,
     RED,
 } from '../../constants/tokens';
-import type { DoorEvent } from '../../data/mock/events';
+
+// Type moved directly to this file
+interface DoorEvent {
+  id: string;
+  type: 'opened' | 'closed';
+  title: string;
+  time: string;
+  date: string;
+  dateKey?: string;
+  image_base64?: string;
+  timestamp?: number;
+}
 
 const SmallDoorClosed = require('../../assets/images/SmallDoorClosed.svg');
 const SmallDoorOpen = require('../../assets/images/SmallDoorOpen.svg');
@@ -24,9 +35,17 @@ interface EventCardProps {
 
 export function EventCard({ event, onViewPress, gradientButton }: EventCardProps) {
   const isOpened = event.type === 'opened';
+  const isClosed = event.type === 'closed';
   const DoorSrc = isOpened ? SmallDoorOpen : SmallDoorClosed;
 
-  const DoorIcon = (
+  // Handle base64 image if available, otherwise use default door icon
+  const DoorIcon = event.image_base64 ? (
+    <Image 
+      source={{ uri: `data:image/jpeg;base64,${event.image_base64}` }} 
+      style={styles.doorIcon} 
+      contentFit="cover"
+    />
+  ) : (
     <Image source={DoorSrc} style={styles.doorIcon} contentFit="contain" />
   );
 
@@ -61,6 +80,13 @@ export function EventCard({ event, onViewPress, gradientButton }: EventCardProps
         </Text>
         <Text style={styles.eventTime}>{event.time}</Text>
         <Text style={styles.eventDate}>{event.date}</Text>
+        
+        {/* Visual indicator for closed events */}
+        {isClosed && (
+          <View style={styles.closedBadge}>
+            <Text style={styles.closedBadgeText}>🔒 SECURED</Text>
+          </View>
+        )}
       </View>
       {ViewButton}
     </View>
@@ -71,12 +97,14 @@ const styles = StyleSheet.create({
   eventCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 10,
+    padding: 16,
     borderRadius: 16,
-    gap: 12,
+    gap: 16,
     backgroundColor: 'white',
     borderWidth: 1,
     borderColor: '#E5E7EB',
+    width: '100%',
+    minHeight: 100,
   },
   doorIcon: {
     width: 50,
@@ -118,5 +146,21 @@ const styles = StyleSheet.create({
   },
   viewButtonSolid: {
     backgroundColor: PRIMARY_BLUE,
+  },
+  closedBadge: {
+    marginTop: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: GREEN,
+    alignSelf: 'flex-start',
+  },
+  closedBadgeText: {
+    fontSize: 10,
+    fontFamily: FONT_BOLD,
+    color: GREEN,
+    letterSpacing: 0.5,
   },
 });

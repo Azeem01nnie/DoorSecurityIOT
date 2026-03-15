@@ -8,7 +8,7 @@ const BellIconInactive = require('../assets/images/bellicon_inactive.svg');
 const SettingsIconActive = require('../assets/images/settingsicon_active.svg');
 const SettingsIconInactive = require('../assets/images/settingsicon_inactive.svg');
 
-type TabName = 'home' | 'bell' | 'settings';
+type TabName = 'home' | 'events' | 'Bell' | 'settings';
 
 interface TabIconProps {
   name: TabName;
@@ -22,7 +22,10 @@ export function TabIcon({ name, focused, size = 22 }: TabIconProps) {
     case 'home':
       source = focused ? HomeIconActive : HomeIconInactive;
       break;
-    case 'bell':
+    case 'events':
+      source = focused ? BellIconActive : BellIconInactive;
+      break;
+    case 'Bell':
       source = focused ? BellIconActive : BellIconInactive;
       break;
     case 'settings':

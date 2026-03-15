@@ -1,12 +1,12 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { ActionFeedbackModal } from '../shared/ActionFeedbackModal';
+import { ActionFeedbackModal } from '../../components/shared/ActionFeedbackModal';
 import { FONT_BOLD, FONT_MEDIUM, PRIMARY_BLUE, RED } from '../../constants/tokens';
 
 const AccountIcon = require('../../assets/images/Account_icon.svg');

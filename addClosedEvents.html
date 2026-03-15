@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Door Closed Events</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>🔒 Add Door Closed Events to Firebase</h1>
+    <p>This will add "Door Closed" events to Firebase, making the latest event show "CLOSED" status.</p>
+    
+    <button onclick="addClosedEvents()">🔒 Add Door Closed Events</button>
+    <button onclick="checkStatus()">📋 Check Current Status</button>
+    <button onclick="clearConsole()">🧹 Clear Console</button>
+    
+    <div id="result"></div>
+    
+    <script type="module">
+        // Import the Firebase service functions
+        import { addDoorClosedEvents, firebaseEventService } from './services/index.js';
+        
+        window.addClosedEvents = async function() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<div class="result">Adding Door Closed events...</div>';
+            
+            try {
+                const success = await addDoorClosedEvents();
+                if (success) {
+                    resultDiv.innerHTML = '<div class="result success">✅ Door Closed events added successfully! The app should now show status: CLOSED</div>';
+                } else {
+                    resultDiv.innerHTML = '<div class="result error">❌ Failed to add Door Closed events</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.checkStatus = async function() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<div class="result">Checking current status...</div>';
+            
+            try {
+                const events = await firebaseEventService.getAllEvents();
+                if (events.length > 0) {
+                    const latest = events[0];
+                    resultDiv.innerHTML = `<div class="result success">📋 Latest event: ${latest.type.toUpperCase()} - ${latest.title} at ${latest.time}</div>`;
+                } else {
+                    resultDiv.innerHTML = '<div class="result error">❌ No events found</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ Error: ${error.message}</div>`;
+            }
+        };
+        
+        window.clearConsole = function() {
+            console.clear();
+            document.getElementById('result').innerHTML = '<div class="result">Console cleared</div>';
+        };
+    </script>
+</body>
+</html>

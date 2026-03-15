@@ -3,9 +3,9 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { FONT_BOLD } from '../../constants/tokens';
 import { ParallaxPageLayout } from '../../components/ParallaxPageLayout';
-import { SettingsView } from '../../components/SettingsPage/SettingsView';
+import { FONT_BOLD } from '../../constants/tokens';
+import { SettingsView } from '../Settings/SettingsView';
 
 export default function SettingsScreen() {
   return (
